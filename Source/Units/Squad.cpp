@@ -794,6 +794,9 @@ void terUnitSquad::ChangeUnitOwner(terPlayer* player)
         unit->Kill();
     }
 
+    //Otherwise transformation energy keeps charging from (or gets stuck with) the previous owner
+    mutationChargeConsumption_.changePlayer(player);
+	
 	atomsRequested_ = atomsPaused_ = atomsProgress_ = DamageMolecula();
 }
 
